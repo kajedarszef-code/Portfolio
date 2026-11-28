@@ -1,0 +1,261 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   TOKENY DESIGNU
+   ========================================================================== */
+@theme {
+  /* Tła */
+  --color-base: #08090d;
+  --color-base-2: #0a0b11;
+  --color-surface: #0f1017;
+  --color-surface-2: #14151e;
+
+  /* Obramowania */
+  --color-line: #ffffff14;
+  --color-line-strong: #ffffff26;
+
+  /* Akcent (elektryczny fiolet → niebieski) */
+  --color-accent: #7c5cff;
+  --color-accent-soft: #a08cff;
+  --color-accent-2: #4d8dff;
+  --color-accent-3: #b45cff;
+
+  /* Tekst */
+  --color-ink: #f5f6f8;
+  --color-muted: #9ba1ad;
+  --color-faint: #6a707a;
+
+  /* Typografia */
+  --font-display: 'Sora', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  /* Cienie / poświaty */
+  --shadow-glow: 0 0 0 1px #ffffff12, 0 18px 60px -20px #7c5cff55;
+  --shadow-card: 0 1px 0 0 #ffffff0a inset, 0 24px 60px -32px #000000cc;
+
+  /* Animacje */
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-shimmer: shimmer 2.6s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-18px) translateX(6px);
+  }
+}
+
+@keyframes aurora {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ==========================================================================
+   STYLE BAZOWE
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-base);
+    color: var(--color-muted);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* `clip` (zamiast `hidden`) zapobiega poziomemu przewijaniu,
+       nie tworząc kontenera przewijania — dzięki temu position: sticky działa poprawnie. */
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: #7c5cff66;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Pasek przewijania */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2b36 transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #23242e;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #35364a;
+    background-clip: content-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   KOMPONENTY
+   ========================================================================== */
+@layer components {
+  /* Tekst z gradientem akcentu */
+  .text-gradient {
+    background-image: linear-gradient(100deg, #ffffff 0%, #c7bcff 45%, #7c9dff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Szklana powierzchnia */
+  .glass {
+    background-color: #ffffff08;
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--color-line);
+  }
+
+  /* Karta */
+  .card {
+    position: relative;
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-line);
+    background:
+      linear-gradient(180deg, #ffffff08 0%, #ffffff02 100%),
+      var(--color-surface);
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 0.35s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease;
+  }
+
+  /* Obwódka z gradientem pojawiająca się na hover */
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-line-strong);
+    box-shadow:
+      0 1px 0 0 #ffffff12 inset,
+      0 30px 70px -34px #7c5cff66;
+  }
+
+  /* Delikatna siatka w tle sekcji */
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, #ffffff0a 1px, transparent 1px),
+      linear-gradient(to bottom, #ffffff0a 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Ziarno / szum dla efektu premium */
+  .noise::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.028;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Gradientowa linia oddzielająca sekcje */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ffffff1f 50%, transparent);
+  }
+
+  /* Maskowanie krawędzi */
+  .fade-x {
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+}
+
+/* ==========================================================================
+   NARZĘDZIA
+   ========================================================================== */
+@utility glow-accent {
+  box-shadow:
+    0 0 0 1px #7c5cff3d,
+    0 10px 40px -10px #7c5cff80;
+}
+
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
